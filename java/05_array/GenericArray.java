@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class GenericArray<T> {
     private T[] data;
     private int size;
@@ -42,18 +44,13 @@ public class GenericArray<T> {
 
     // 查看数组是否包含元素e
     public boolean contains(T e) {
-        for (int i = 0; i < size; i++) {
-            if (data[i].equals(e)) {
-                return true;
-            }
-        }
-        return false;
+        return find(e) != -1;
     }
 
     // 获取对应元素的下标, 未找到，返回 -1
     public int find(T e) {
-        for ( int i = 0; i < size; i++) {
-            if (data[i].equals(e)) {
+        for (int i = 0; i < size; i++) {
+            if (Objects.equals(data[i], e)) {
                 return i;
             }
         }
